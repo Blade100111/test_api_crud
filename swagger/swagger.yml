@@ -1,0 +1,273 @@
+swagger: "2.0"
+info:
+  title: beego Test API
+  description: beego has a very cool tools to autogenerate documents for your API
+  version: 1.0.0
+  termsOfService: http://beego.me/
+  contact:
+    email: astaxie@gmail.com
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+basePath: /v1
+paths:
+  /libros/:
+    get:
+      tags:
+      - libros
+      description: get Libros
+      operationId: LibrosController.Get All
+      parameters:
+      - in: query
+        name: query
+        description: Filter. e.g. col1:v1,col2:v2 ...
+        type: string
+      - in: query
+        name: fields
+        description: Fields returned. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: sortby
+        description: Sorted-by fields. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: order
+        description: Order corresponding to each sortby field, if single value, apply to all sortby fields. e.g. desc,asc ...
+        type: string
+      - in: query
+        name: limit
+        description: Limit the size of result set. Must be an integer
+        type: string
+      - in: query
+        name: offset
+        description: Start position of result set. Must be an integer
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.Libros'
+        "403":
+          description: ""
+    post:
+      tags:
+      - libros
+      description: create Libros
+      operationId: LibrosController.Post
+      parameters:
+      - in: body
+        name: body
+        description: body for Libros content
+        required: true
+        schema:
+          $ref: '#/definitions/models.Libros'
+      responses:
+        "201":
+          description: '{int} models.Libros'
+        "403":
+          description: body is empty
+  /libros/{id}:
+    get:
+      tags:
+      - libros
+      description: get Libros by id
+      operationId: LibrosController.Get One
+      parameters:
+      - in: path
+        name: id
+        description: The key for staticblock
+        required: true
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.Libros'
+        "403":
+          description: :id is empty
+    put:
+      tags:
+      - libros
+      description: update the Libros
+      operationId: LibrosController.Put
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to update
+        required: true
+        type: string
+      - in: body
+        name: body
+        description: body for Libros content
+        required: true
+        schema:
+          $ref: '#/definitions/models.Libros'
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.Libros'
+        "403":
+          description: :id is not int
+    delete:
+      tags:
+      - libros
+      description: delete the Libros
+      operationId: LibrosController.Delete
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to delete
+        required: true
+        type: string
+      responses:
+        "200":
+          description: '{string} delete success!'
+        "403":
+          description: id is empty
+  /usuarios/:
+    get:
+      tags:
+      - usuarios
+      description: get Usuarios
+      operationId: UsuariosController.Get All
+      parameters:
+      - in: query
+        name: query
+        description: Filter. e.g. col1:v1,col2:v2 ...
+        type: string
+      - in: query
+        name: fields
+        description: Fields returned. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: sortby
+        description: Sorted-by fields. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: order
+        description: Order corresponding to each sortby field, if single value, apply to all sortby fields. e.g. desc,asc ...
+        type: string
+      - in: query
+        name: limit
+        description: Limit the size of result set. Must be an integer
+        type: string
+      - in: query
+        name: offset
+        description: Start position of result set. Must be an integer
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.Usuarios'
+        "403":
+          description: ""
+    post:
+      tags:
+      - usuarios
+      description: create Usuarios
+      operationId: UsuariosController.Post
+      parameters:
+      - in: body
+        name: body
+        description: body for Usuarios content
+        required: true
+        schema:
+          $ref: '#/definitions/models.Usuarios'
+      responses:
+        "201":
+          description: '{int} models.Usuarios'
+        "403":
+          description: body is empty
+  /usuarios/{id}:
+    get:
+      tags:
+      - usuarios
+      description: get Usuarios by id
+      operationId: UsuariosController.Get One
+      parameters:
+      - in: path
+        name: id
+        description: The key for staticblock
+        required: true
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.Usuarios'
+        "403":
+          description: :id is empty
+    put:
+      tags:
+      - usuarios
+      description: update the Usuarios
+      operationId: UsuariosController.Put
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to update
+        required: true
+        type: string
+      - in: body
+        name: body
+        description: body for Usuarios content
+        required: true
+        schema:
+          $ref: '#/definitions/models.Usuarios'
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.Usuarios'
+        "403":
+          description: :id is not int
+    delete:
+      tags:
+      - usuarios
+      description: delete the Usuarios
+      operationId: UsuariosController.Delete
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to delete
+        required: true
+        type: string
+      responses:
+        "200":
+          description: '{string} delete success!'
+        "403":
+          description: id is empty
+definitions:
+  models.Libros:
+    title: Libros
+    type: object
+    properties:
+      Autor:
+        type: string
+      Id:
+        type: integer
+        format: int64
+      Titulo:
+        type: string
+      UsuarioId:
+        $ref: '#/definitions/models.Usuarios'
+  models.Usuarios:
+    title: Usuarios
+    type: object
+    properties:
+      Email:
+        type: string
+      Id:
+        type: integer
+        format: int64
+      Nombre:
+        type: string
+tags:
+- name: usuarios
+  description: |
+    UsuariosController operations for Usuarios
+- name: libros
+  description: |
+    LibrosController operations for Libros
